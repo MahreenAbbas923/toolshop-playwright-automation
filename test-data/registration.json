@@ -1,0 +1,14 @@
+{
+  "first_name": "Tara",
+  "last_name": "Tester",
+  "dob": "1990-01-01",
+  "phone": "2125550180",
+  "address": {
+    "street": "Oak Road",
+    "house_number": "42",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "postal_code": "02110"
+  }
+}

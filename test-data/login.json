@@ -1,0 +1,12 @@
+[
+  ["TC-001", "blank credentials", "", "", "required"],
+  [
+    "TC-002",
+    "malformed email",
+    "invalid",
+    "Example!42",
+    "valid|format|incorrect"
+  ],
+  ["TC-003", "missing password", "qa@example.com", "", "required"],
+  ["TC-004", "missing email", "", "Example!42", "required"]
+]
