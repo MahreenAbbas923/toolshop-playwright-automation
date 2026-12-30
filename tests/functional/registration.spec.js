@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 test.describe("Registration @functional @regression", () => {
   test.beforeEach(async ({ register }) => register.open());
   test("TC-014 mandatory fields @negative", async ({ register: r }) => {

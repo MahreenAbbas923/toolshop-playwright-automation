@@ -43,7 +43,7 @@ npx playwright test --list
 
 ## Coverage and structure
 
-The suite contains 89 distinct cases across 221 project executions. Chromium runs the full suite, including 16 API cases, network mocks and five visual comparisons. Firefox and WebKit run the browser workflows. Android, iPhone and tablet projects use device emulation for responsive checks.
+The suite contains 97 distinct cases across 245 project executions. Chromium runs the full suite, including 16 API cases, network mocks and five visual comparisons. Firefox and WebKit run the browser workflows. Android, iPhone and tablet projects use device emulation for responsive checks. Use `npx playwright test -g TC-079` for the complete shopping journey, `-g @ai` for TC-080 or `-g @codegen` for TC-081.
 
 | Path | Purpose |
 | --- | --- |
@@ -54,12 +54,14 @@ The suite contains 89 distinct cases across 221 project executions. Chromium run
 | [utils/](utils/) | API URLs and generated customer data |
 | [playwright.config.js](playwright.config.js) | Projects, timeouts, reporters and demo settings |
 
-Review visual differences before running `npm run update:snapshots` on Windows. This command replaces expected images. Routine screenshots, videos, traces and automatic retries are disabled.
+Review visual differences before running `npm run update:snapshots` on Windows. This command replaces expected images. The homepage and cart have separate headed references. Playwright retains screenshots and traces on failure. Video is disabled. CI uses two workers and one retry. Local runs have no retries.
 
 ## GitHub Actions
 
 The [workflow](.github/workflows/playwright.yml) runs on pushes and pull requests. To start it manually, open [Actions → Playwright](https://github.com/MahreenAbbas923/toolshop-playwright-automation/actions/workflows/playwright.yml) and select **Run workflow**.
 
-Open a run to see its pass/fail status and step logs. Under **Artifacts**, download **playwright-report**, extract the archive and open `index.html`. Reports are retained for 14 days when generated, including runs with test failures.
+Open a run to see its pass/fail status and step logs. Under **Artifacts**, download **playwright-report**, extract the archive and open `index.html`. Reports are retained for seven days, including failed runs. Traces can contain disposable account sessions. Use only test data and restrict access to artifacts.
+
+The default target is the public demo site. If a failure snapshot shows Cloudflare verification, the runner did not reach the application. Repository variables `TOOLSHOP_URL` and `TOOLSHOP_API` can point to an authorized, matching Toolshop deployment. Set both together and review visual compatibility before switching.
 
 Maintained by [Mahreen Abbas](https://github.com/MahreenAbbas923).

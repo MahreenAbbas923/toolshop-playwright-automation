@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 test.describe("Page baselines @visual", () => {
   for (const [id, name] of [
     "home",
@@ -9,7 +9,7 @@ test.describe("Page baselines @visual", () => {
   ].entries())
     test(
       "TC-0" + (61 + id) + " " + name,
-      async ({ page, home, login, contact, cart, product }) => {
+      async ({ page, home, login, contact, cart, product, headless }) => {
         if (name === "login") {
           await login.open();
           await login.submit.waitFor();
@@ -30,11 +30,19 @@ test.describe("Page baselines @visual", () => {
         if (name === "cart") {
           await cart.add(home, product, "Bolt Cutters");
           await cart.open();
+          await expect(cart.title).toContainText("Bolt Cutters");
           await cart.total.waitFor();
           await page.locator(".ngx-toastr").waitFor({ state: "hidden" });
         }
+        // Match the scrollbar-free viewport used by the headless baselines.
+        await page.addStyleTag({ content: "html { scrollbar-width: none; }" });
         await page.evaluate(() => document.fonts.ready);
-        await expect(page).toHaveScreenshot(name + ".png", {
+        // These two layouts render differently in full Chromium and headless shell.
+        let baseline = name;
+        if (!headless && (name === "home" || name === "cart")) {
+          baseline += "-headed";
+        }
+        await expect(page).toHaveScreenshot(baseline + ".png", {
           animations: "disabled",
           mask: [
             page.getByTestId("live-activity-toggle"),

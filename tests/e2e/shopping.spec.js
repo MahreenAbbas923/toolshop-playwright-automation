@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 const data = require("../../test-data/checkout.json");
 test.describe("Signed-in shopping @e2e @regression", () => {
   test.use({ storageState: async ({ signedIn }, use) => use(signedIn) });

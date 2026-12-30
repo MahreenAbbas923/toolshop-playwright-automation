@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 const data = require("../../test-data/contact.json");
 test.describe("Contact @functional @regression", () => {
   test.beforeEach(async ({ contact }) => contact.open());

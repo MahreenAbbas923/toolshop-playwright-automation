@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 test.describe("Basket @functional @regression", () => {
   test("TC-044 empty checkout", async ({ page, cart }) => {
     await page.goto("/checkout");

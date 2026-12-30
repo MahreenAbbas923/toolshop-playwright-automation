@@ -10,3 +10,7 @@ auth/
 !.env.example
 *.log
 .playwright-mcp/
+storageState*.json
+*.pem
+*.key
+playwright/.auth/

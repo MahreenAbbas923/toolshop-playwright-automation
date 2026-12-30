@@ -8,6 +8,8 @@ module.exports = class LoginPage {
     this.reset = page.getByTestId("forgot-password-submit");
     this.register = page.getByTestId("register-link");
     this.errors = page.locator(".alert");
+    this.emailError = page.getByText("Email is required", { exact: true });
+    this.passwordError = page.getByText("Password is required", { exact: true });
   }
   async open() {
     await this.page.goto("/auth/login", { waitUntil: "domcontentloaded" });

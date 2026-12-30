@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 test.describe("Accounts @authentication @regression", () => {
   test("TC-005 valid login @positive @smoke", async ({
     login,
@@ -53,6 +53,7 @@ test.describe("Accounts @authentication @regression", () => {
       context,
       baseURL,
       profile,
+      forwardToolshop,
     }) => {
       const guest = await browser.newContext({
         baseURL,
@@ -60,11 +61,13 @@ test.describe("Accounts @authentication @regression", () => {
       });
       try {
         const tab = await guest.newPage();
+        await forwardToolshop(guest);
         await tab.goto("/account");
         await expect(tab).toHaveURL(/login/);
         await expect(profile.menu).toBeVisible();
         expect(guest).not.toBe(context);
       } finally {
+        await guest.unrouteAll({ behavior: "wait" });
         await guest.close();
       }
     });

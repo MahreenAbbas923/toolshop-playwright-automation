@@ -18,6 +18,18 @@ for (const name of [
 }
 const test = base.extend({
   ...objects,
+  // Surface blocked documents separately from missing application controls.
+  context: async ({ context }, use, testInfo) => {
+    context.on("response", (response) => {
+      if (!response.request().isNavigationRequest()) return;
+      if (response.headers()["cf-mitigated"] !== "challenge") return;
+      const path = new URL(response.url()).pathname;
+      const description = `Cloudflare verification on ${path} (HTTP ${response.status()})`;
+      testInfo.annotations.push({ type: "Access challenge", description });
+      console.warn(description);
+    });
+    await use(context);
+  },
   data: async ({}, use) => use(customer()),
   user: async ({ request, data }, use) => {
     const created = await request.post(api("/users/register"), { data });

@@ -1,12 +1,56 @@
 [
-  ["TC-001", "blank credentials", "", "", "required"],
-  [
-    "TC-002",
-    "malformed email",
-    "invalid",
-    "Example!42",
-    "valid|format|incorrect"
-  ],
-  ["TC-003", "missing password", "qa@example.com", "", "required"],
-  ["TC-004", "missing email", "", "Example!42", "required"]
+  {
+    "id": "TC-001",
+    "email": "blank",
+    "password": "blank",
+    "expectedResult": "Both fields required"
+  },
+  {
+    "id": "TC-002",
+    "email": "invalid",
+    "password": "valid",
+    "expectedResult": "Invalid email format"
+  },
+  {
+    "id": "TC-003",
+    "email": "valid",
+    "password": "blank",
+    "expectedResult": "Password required"
+  },
+  {
+    "id": "TC-004",
+    "email": "blank",
+    "password": "valid",
+    "expectedResult": "Email required"
+  },
+  {
+    "id": "TC-074",
+    "email": "valid",
+    "password": "invalid",
+    "expectedResult": "Invalid credentials"
+  },
+  {
+    "id": "TC-075",
+    "email": "invalid",
+    "password": "invalid",
+    "expectedResult": "Invalid email format"
+  },
+  {
+    "id": "TC-076",
+    "email": "invalid",
+    "password": "blank",
+    "expectedResult": "Email and password validation"
+  },
+  {
+    "id": "TC-077",
+    "email": "blank",
+    "password": "invalid",
+    "expectedResult": "Email required"
+  },
+  {
+    "id": "TC-078",
+    "email": "valid",
+    "password": "valid",
+    "expectedResult": "Successful login"
+  }
 ]

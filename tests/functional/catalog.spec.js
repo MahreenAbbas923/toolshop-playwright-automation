@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures");
+const { test, expect } = require("../../fixtures/login");
 test.describe("Catalogue @functional @regression", () => {
   test.beforeEach(async ({ home }) => home.open());
   test("TC-020 product grid @smoke @positive", async ({ home, page }) => {

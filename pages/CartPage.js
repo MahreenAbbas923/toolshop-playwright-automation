@@ -24,12 +24,15 @@ module.exports = class CartPage {
     const name = await home.choose(index);
     this.selectedName = name;
     await product.add.waitFor();
-    const response = this.page.waitForResponse(
-      (r) =>
-        r.request().method() === "POST" && /\/carts\/[^/?]+$/.test(r.url()),
-    );
-    await product.add.click();
-    await response;
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (r) =>
+          r.request().method() === "POST" && /\/carts\/[^/?]+$/.test(r.url()),
+      ),
+      product.add.click(),
+    ]);
+    if (!response.ok())
+      throw new Error(`Adding ${name} failed (HTTP ${response.status()})`);
     await this.badge.waitFor({ state: "attached" });
     return name;
   }

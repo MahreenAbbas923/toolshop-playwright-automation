@@ -1,23 +1,37 @@
 const { defineConfig, devices } = require("@playwright/test");
 const demo = process.env.DEMO === "1";
+const ci = process.env.CI === "true";
 module.exports = defineConfig({
   testDir: "tests",
   timeout: 90000,
   expect: { timeout: 15000 },
-  workers: demo ? 1 : 3,
-  retries: 0,
+  workers: demo ? 1 : ci ? 2 : 3,
+  retries: ci ? 1 : 0,
+  forbidOnly: ci,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "https://practicesoftwaretesting.com",
+    baseURL: process.env.TOOLSHOP_URL || "https://practicesoftwaretesting.com",
+    actionTimeout: ci ? 20000 : 0,
+    navigationTimeout: ci ? 30000 : 0,
     testIdAttribute: "data-test",
     headless: !demo,
     launchOptions: { slowMo: demo ? 800 : 0 },
-    screenshot: "off",
-    trace: "off",
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
     video: "off",
   },
   projects: [
-    { name: "chromium", use: { browserName: "chromium" } },
+    // Use full Chromium in CI, matching the browser used for desktop demos.
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        ...(ci && {
+          channel: "chromium",
+          launchOptions: { args: ["--disable-quic"] },
+        }),
+      },
+    },
     ...["firefox", "webkit"].map((browserName) => ({
       name: browserName,
       use: { browserName },
