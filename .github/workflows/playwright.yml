@@ -8,11 +8,16 @@ on:
 permissions:
   contents: read
 
+# Avoid overlapping suites against shared demo inventory for the same branch.
+concurrency:
+  group: toolshop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Toolshop cross-browser tests
     # Match the platform of the committed Chromium visual baselines.
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 90
     env:
       TOOLSHOP_URL: ${{ vars.TOOLSHOP_URL }}

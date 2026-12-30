@@ -21,17 +21,7 @@ module.exports = defineConfig({
     video: "off",
   },
   projects: [
-    // Use full Chromium in CI, matching the browser used for desktop demos.
-    {
-      name: "chromium",
-      use: {
-        browserName: "chromium",
-        ...(ci && {
-          channel: "chromium",
-          launchOptions: { args: ["--disable-quic"] },
-        }),
-      },
-    },
+    { name: "chromium", use: { browserName: "chromium" } },
     ...["firefox", "webkit"].map((browserName) => ({
       name: browserName,
       use: { browserName },

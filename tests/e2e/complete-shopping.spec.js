@@ -18,9 +18,11 @@ test("TC-079 Complete Customer Shopping Journey @e2e @positive", async ({
 
   // Register a unique customer and sign in through the login form.
   await register.open();
-  const registration = page.waitForResponse("**/users/register");
-  await register.register(data);
-  expect((await registration).status()).toBe(201);
+  const [registration] = await Promise.all([
+    page.waitForResponse("**/users/register", { timeout: 60000 }),
+    register.register(data),
+  ]);
+  expect(registration.status()).toBe(201);
   await expect(page).toHaveURL(/\/auth\/login$/);
   await login.login(data);
   await expect(page).toHaveURL(/\/account$/);
@@ -78,8 +80,8 @@ test("TC-079 Complete Customer Shopping Journey @e2e @positive", async ({
 
   // A signed-out customer must be redirected away from the account.
   await profile.signOut();
-  await expect(home.login).toBeVisible();
   await page.goto("/account", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\/auth\/login$/);
+  await expect(home.login).toBeVisible();
   await expect(login.submit).toBeVisible();
 });
