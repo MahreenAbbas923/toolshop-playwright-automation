@@ -58,7 +58,7 @@ Review visual differences before running `npm run update:snapshots` on Windows. 
 
 ## GitHub Actions
 
-The [workflow](.github/workflows/playwright.yml) runs on pushes and pull requests. To start it manually, open [Actions → Playwright](https://github.com/MahreenAbbas923/toolshop-playwright-automation/actions/workflows/playwright.yml) and select **Run workflow**.
+The [workflow](.github/workflows/playwright.yml) runs on pushes and pull requests. The integration job runs on Ubuntu and the visual job uses Windows to match the baselines. Each uploads its own HTML report. To start it manually, open [Actions → Playwright](https://github.com/MahreenAbbas923/toolshop-playwright-automation/actions/workflows/playwright.yml) and select **Run workflow**.
 
 Open a run to see its pass/fail status and step logs. Under **Artifacts**, download **playwright-report**, extract the archive and open `index.html`. Reports are retained for seven days, including failed runs. Traces can contain disposable account sessions. Use only test data and restrict access to artifacts.
 

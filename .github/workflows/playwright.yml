@@ -15,9 +15,21 @@ concurrency:
 
 jobs:
   test:
-    name: Toolshop cross-browser tests
-    # Match the platform of the committed Chromium visual baselines.
-    runs-on: windows-2025
+    name: Toolshop / ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: integration
+            os: ubuntu-24.04
+            browsers: chromium firefox webkit
+            filter: --grep-invert @visual
+          # Compare screenshots only on the platform of the reviewed baselines.
+          - suite: visual
+            os: windows-latest
+            browsers: chromium
+            filter: --grep @visual
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env:
       TOOLSHOP_URL: ${{ vars.TOOLSHOP_URL }}
@@ -33,14 +45,15 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Install browsers
-        run: npx playwright install chromium firefox webkit
-      - name: Run all Playwright projects
-        run: npm test
+        run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - name: Run Playwright tests
+        shell: bash
+        run: npm test -- ${{ matrix.filter }}
       - name: Upload HTML report
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.suite }}
           path: playwright-report/
           retention-days: 7
           if-no-files-found: error

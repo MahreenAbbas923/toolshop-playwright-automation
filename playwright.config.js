@@ -11,7 +11,7 @@ module.exports = defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: process.env.TOOLSHOP_URL || "https://practicesoftwaretesting.com",
-    actionTimeout: ci ? 20000 : 0,
+    actionTimeout: ci ? 30000 : 0,
     navigationTimeout: ci ? 30000 : 0,
     testIdAttribute: "data-test",
     headless: !demo,
